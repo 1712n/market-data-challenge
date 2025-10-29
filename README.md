@@ -9,3 +9,32 @@ The program currently includes two challenges, and you can complete either one o
 [DEX–CEX Market Analysis Challenge](https://github.com/1712n/market-data-challenge/blob/main/dex-cex-market-analysis-challenge.md)
 
 Good luck — and have fun diving into the data! 🚀
+
+## Setup Environment
+
+```bash
+# Create virtual environment
+python3 -m venv venv
+
+# Activate virtual environment
+source venv/bin/activate  # On macOS/Linux
+# Or
+venv\Scripts\activate  # On Windows
+
+# Install dependencies
+pip3 install -r requirements.txt
+```
+
+### Run Analysis
+
+```bash
+# Navigate to notebooks directory
+cd notebooks
+```
+
+#### Suspicious market patterns challenge
+
+```bash
+# Open Jupyter notebook
+jupyter notebook suspicious-market-patterns-challenge.ipynb
+```
