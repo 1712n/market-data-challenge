@@ -1,0 +1,21 @@
+1) If I create a liquidity pool in an Uniswap V2, I should hedge the position against the impermanent loss for the amount of ETH in LP - so, I should open a short trade on CEX. For example, if the price of ETH is 4000 USDT for 1 ETH, I put 1 ETH and 4000 USDT into the V2 liquidity pool, and to hedge the position, I open a short trade for 1 ETH on CEX. If the price of ETH goes up, my USDT amount in LP goes up, which negates losses from short position on CEX. If the price of ETH goes down, the short trade would compensate losses from LP, where some ETH would be bought again to be equal to 50/50.
+
+
+2) Additional costs. There are plenty of costs, that might render the hedging strategy useless. Both CEX and DEX require fees - for DEX it's transaction fee in ETH network (gas fee), and for CEX it's trading fee (fees for both opening and closing the position). Also, the trade is open on the perpetual derivative, therefore every 8 hours I might need to pay the funding rate (although, it might be beneficial for me, so other trades will pay me a bit).
+
+
+3) V3 is different from V2, and if I use V3 LP, I should be aware of the +-10% limits for the price - if the price of ETH exceeds these limits, only one of the assets will remain, while the other shall be completely sold on my behalf. But the LP itself is more effective, because I specify which prices make my liquidity active, therefore getting more rewards from providing liquidity. The risk is higher, and the actions required to hedge the V3 LP are more complex, and I am not sure about the most of the actions required to do so. As far as I could understand, as price changes, the position size which is traded on CEX should change accordingly, and it works to some extent - after price movement changes to +10% or -10%, the whole LP is no longer viable, so the original LP cannot be held indefinetely. As I get myassets back, and while I create new V3 LP, I'll have to pay additional gas fees.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
