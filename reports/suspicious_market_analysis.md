@@ -1,0 +1,162 @@
+# Suspicious Market Patterns Analysis Report
+
+**Generated:** 2025-11-22 08:32:05
+
+---
+
+## 1. Introduction
+
+This report presents a comprehensive analysis of market data to detect
+suspicious trading patterns and potential market manipulation signals.
+The analysis employs multiple detection methods including statistical
+analysis, machine learning algorithms, and rule-based pattern detection.
+
+## 2. Data Overview
+
+- **Total Trades:** 845
+- **Date Range:** 2025-09-01 00:02:57+00:00 to 2025-09-03 23:51:34+00:00
+- **Price Range:** 0.038800 - 0.041031
+- **Total Volume:** 168,298.76
+
+- **Orderbook Snapshots:** 188
+- **Average Spread:** 0.000358
+
+## 3. Methodology
+
+### 3.1 Statistical Anomaly Detection
+
+- **Z-Score Analysis:** Detects values deviating more than 3 standard deviations
+- **Rolling Volatility:** Identifies periods of abnormal price volatility
+- **Volume Spike Detection:** Flags unusual trading volume using rolling windows
+- **Price Deviation:** Detects prices deviating significantly from rolling mean
+
+### 3.2 Machine Learning Detection
+
+- **DBSCAN Clustering:** Identifies outliers as noise points in clusters
+- **K-Means Clustering:** Flags points far from cluster centers
+- **Isolation Forest:** Uses tree-based isolation to detect anomalies
+
+### 3.3 Rule-Based Detection
+
+- **Sudden Price Jumps:** Detects rapid price movements (>5%)
+- **Repeated Identical Trades:** Flags potential wash trading patterns
+- **Abnormal Spread Widening:** Identifies potential spoofing
+- **Volume Spikes:** Detects unusual trading volume
+- **Pattern Repetition:** Identifies repeated trading patterns
+
+## 4. Detection Results
+
+### 4.1 Summary
+
+**Total Anomalies Detected:** 493
+
+**Anomalies by Type:**
+
+- ML-Based: 462
+- Statistical: 30
+- Rule-Based: 1
+
+### 4.2 Statistical Anomaly Detection Results
+
+**Statistical Anomalies:** 30
+
+**Top Anomaly Sub-Types:**
+
+- Price Deviation, Statistical: 21
+- Volume Spike, Statistical: 6
+- Volatility, Statistical: 3
+
+### 4.3 Machine Learning Detection Results
+
+**ML-Based Anomalies:** 462
+
+**ML Method Breakdown:**
+
+- DBSCAN: 396
+- DBSCAN, IsolationForest: 32
+- DBSCAN, KMeans, IsolationForest: 27
+- DBSCAN, KMeans: 3
+- KMeans: 2
+- IsolationForest: 2
+
+### 4.4 Rule-Based Detection Results
+
+**Rule-Based Anomalies:** 1
+
+**Top Rule-Based Patterns:**
+
+- Repeated Trade, Pattern Repetition: 1
+
+## 5. Visualizations
+
+### 5.1 Price Anomalies
+
+![price_anomalies](results\plots\price_anomalies.png)
+
+### 5.2 Price Distribution
+
+![price_distribution](results\plots\price_distribution.png)
+
+### 5.3 Volume Spikes
+
+![volume_spikes](results\plots\volume_spikes.png)
+
+### 5.4 Spread Analysis
+
+![spread_analysis](results\plots\spread_analysis.png)
+
+### 5.5 Anomaly Summary
+
+![anomaly_summary](results\plots\anomaly_summary.png)
+
+### 5.6 Correlation
+
+![correlation](results\plots\correlation_heatmap.png)
+
+## 6. Sample Detected Anomalies
+
+### Top 20 Anomalies
+
+| Timestamp | Anomaly Type | Sub-Types | Price | Size |
+|-----------|-------------|-----------|-------|------|
+| 2025-09-01 00:02:57 | ML-Based | DBSCAN, KMeans, IsolationForest | 0.040800 | 0.00 |
+| 2025-09-01 00:03:14 | ML-Based | DBSCAN, KMeans, IsolationForest | 0.040812 | 91.46 |
+| 2025-09-01 00:08:49 | ML-Based | DBSCAN, KMeans, IsolationForest | 0.040869 | 85.35 |
+| 2025-09-01 00:13:49 | ML-Based | DBSCAN, KMeans, IsolationForest | 0.040957 | 114.86 |
+| 2025-09-01 00:19:13 | ML-Based | DBSCAN, KMeans, IsolationForest | 0.040805 | 147.56 |
+| 2025-09-01 00:24:32 | ML-Based | DBSCAN, IsolationForest | 0.040907 | 449.29 |
+| 2025-09-01 00:30:06 | ML-Based | DBSCAN | 0.040794 | 399.33 |
+| 2025-09-01 00:35:08 | ML-Based | DBSCAN | 0.040847 | 185.65 |
+| 2025-09-01 00:40:30 | ML-Based | DBSCAN | 0.040790 | 82.61 |
+| 2025-09-01 00:45:53 | ML-Based | DBSCAN | 0.040831 | 15.66 |
+| 2025-09-01 01:02:22 | ML-Based | DBSCAN | 0.040915 | 514.20 |
+| 2025-09-01 01:28:29 | ML-Based | DBSCAN | 0.040958 | 161.85 |
+| 2025-09-01 01:33:53 | ML-Based | DBSCAN | 0.041002 | 328.86 |
+| 2025-09-01 01:44:39 | ML-Based | DBSCAN | 0.040925 | 281.24 |
+| 2025-09-01 02:16:36 | ML-Based | DBSCAN | 0.041002 | 214.31 |
+| 2025-09-01 02:31:49 | ML-Based | DBSCAN | 0.041002 | 328.86 |
+| 2025-09-01 02:42:09 | ML-Based | DBSCAN | 0.040872 | 245.08 |
+| 2025-09-01 02:47:19 | ML-Based | DBSCAN | 0.041002 | 466.06 |
+| 2025-09-01 03:24:20 | ML-Based | DBSCAN | 0.040835 | 180.09 |
+| 2025-09-01 03:35:06 | ML-Based | DBSCAN | 0.040835 | 485.19 |
+
+## 7. Conclusions
+
+### Key Findings:
+
+1. **493 suspicious patterns** were detected across the dataset
+2. Statistical methods identified **30 anomalies**
+3. Machine learning methods detected **462 anomalies**
+4. Rule-based detection found **1 anomalies**
+
+### Recommendations:
+
+1. Review flagged anomalies for potential market manipulation
+2. Investigate repeated patterns for wash trading
+3. Monitor spread widening events for spoofing activity
+4. Analyze volume spikes in context of market conditions
+5. Cross-reference anomalies with known market events
+
+---
+
+*Report generated by Suspicious Market Patterns Detection System*
