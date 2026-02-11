@@ -1,0 +1,21 @@
+{
+  "total_trades": 845,
+  "date_range": "2025-09-01 00:02:57+00:00 to 2025-09-03 23:51:34+00:00",
+  "price_range": "0.038800 to 0.041031",
+  "mean_trade_size": "199.17013346",
+  "median_trade_size": "158.16600000",
+  "total_volume_eth": "168298.7628",
+  "buy_sell_ratio_count": "0.852",
+  "buy_sell_ratio_volume": "1.000",
+  "vv_correlation": "-0.016",
+  "vv_p_value": "0.8971",
+  "benford_ks_stat": "0.0626",
+  "benford_ks_critical": "0.0468",
+  "benford_reject_null": true,
+  "time_of_trade_cv_seconds": "0.369",
+  "time_of_trade_cv_minutes": "0.330",
+  "pct_repeated_sizes": "16.4%",
+  "vwap": "0.039856",
+  "mean_spread_pct": "0.8966%",
+  "orderbook_snapshots": 188
+}
