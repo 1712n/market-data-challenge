@@ -57,7 +57,7 @@ jobs:
           diff -q findings.json findings.json.first
 
       - name: Calibration — detectors don't fire on synthetic clean data
-        run: python calibration.py
+        run: python calibration.py --challenge-trades ../eth-btc-trades.csv --challenge-orderbooks ../eth-btc-orderbooks.csv
 
       - name: Upload generated figures
         if: matrix.python-version == '3.11'
