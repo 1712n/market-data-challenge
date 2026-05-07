@@ -30,12 +30,20 @@ import numpy as np
 
 
 def _coerce_timestamp(s: pd.Series) -> pd.Series:
-    """Handle ISO strings and unix variants. Returns tz-aware UTC."""
+    """Handle ISO strings and unix variants. Returns tz-aware UTC.
+
+    Normalizes to nanosecond precision so merge_asof across trades/orderbooks
+    works on pandas 2.2+ (which can otherwise produce mixed [us] vs [ns]
+    precision depending on input format).
+    """
     if pd.api.types.is_numeric_dtype(s):
         magnitude = s.dropna().abs().median()
         unit = "us" if magnitude > 1e15 else "ms" if magnitude > 1e12 else "s"
-        return pd.to_datetime(s, unit=unit, utc=True)
-    return pd.to_datetime(s, utc=True, errors="coerce")
+        out = pd.to_datetime(s, unit=unit, utc=True)
+    else:
+        out = pd.to_datetime(s, utc=True, errors="coerce")
+    # Force ns precision for cross-DataFrame merge compatibility
+    return out.astype("datetime64[ns, UTC]")
 
 
 def load_trades(path: str | Path) -> pd.DataFrame:
