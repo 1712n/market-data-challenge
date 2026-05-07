@@ -44,7 +44,7 @@ jobs:
             --findings findings.json
 
       - name: Run audit.py
-        run: python audit.py
+        run: python audit.py --trades ../eth-btc-trades.csv --orderbooks ../eth-btc-orderbooks.csv
 
       - name: Reproducibility — findings.json byte-identical on rerun
         run: |
