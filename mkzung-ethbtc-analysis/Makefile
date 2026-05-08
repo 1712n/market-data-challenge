@@ -6,6 +6,7 @@
 # Override at the command line if neither location matches your layout:
 #     make analyze TRADES=path/to/trades.csv ORDERBOOKS=path/to/orderbooks.csv
 # ----------------------------------------------------------------------------
+PYTHON     ?= $(shell command -v python3 >/dev/null 2>&1 && echo python3 || echo python)
 TRADES     ?= $(shell test -f data/eth-btc-trades.csv     && echo data/eth-btc-trades.csv     || echo ../eth-btc-trades.csv)
 ORDERBOOKS ?= $(shell test -f data/eth-btc-orderbooks.csv && echo data/eth-btc-orderbooks.csv || echo ../eth-btc-orderbooks.csv)
 
@@ -27,27 +28,27 @@ help:
 	@echo "  ORDERBOOKS = $(ORDERBOOKS)"
 
 install:
-	pip install -r requirements.txt
+	$(PYTHON) -m pip install -r requirements.txt
 
 analyze:
-	python analyze.py \
+	$(PYTHON) analyze.py \
 	    --trades $(TRADES) \
 	    --orderbooks $(ORDERBOOKS) \
 	    --out figures \
 	    --findings findings.json
 
 audit:
-	python audit.py \
+	$(PYTHON) audit.py \
 	    --trades $(TRADES) \
 	    --orderbooks $(ORDERBOOKS)
 
 calibrate:
-	python calibration.py \
+	$(PYTHON) calibration.py \
 	    --challenge-trades $(TRADES) \
 	    --challenge-orderbooks $(ORDERBOOKS)
 
 pytest:
-	python -m pytest tests/ -v
+	$(PYTHON) -m pytest tests/ -v
 
 dashboard:
 	@echo "Opening dashboard.html …"
@@ -60,7 +61,7 @@ all: install pytest analyze audit dashboard
 
 test:
 	@cp findings.json findings.json.bak
-	@python analyze.py --trades $(TRADES) \
+	@$(PYTHON) analyze.py --trades $(TRADES) \
 	                   --orderbooks $(ORDERBOOKS) \
 	                   --out figures \
 	                   --findings findings.json > /dev/null
