@@ -172,13 +172,26 @@ def run_all_detectors(trades, ob):
     }
 
 
+
+def _smart_default(name: str) -> Path:
+    """Resolve dataset path: prefer data/<name>, fall back to ../<name>.
+
+    Works both inside the source-of-truth checkout (CSVs in data/) and inside
+    a fork of the upstream challenge repo (CSVs at fork root, one level up).
+    """
+    here = Path("data") / name
+    if here.exists():
+        return here
+    return Path("..") / name
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--n-trades", type=int, default=845)
     p.add_argument("--n-snapshots", type=int, default=188)
-    p.add_argument("--challenge-trades", type=Path, default=Path("data/eth-btc-trades.csv"))
-    p.add_argument("--challenge-orderbooks", type=Path, default=Path("data/eth-btc-orderbooks.csv"))
+    p.add_argument("--challenge-trades", type=Path, default=_smart_default("eth-btc-trades.csv"))
+    p.add_argument("--challenge-orderbooks", type=Path, default=_smart_default("eth-btc-orderbooks.csv"))
     args = p.parse_args()
 
     print("="*78)

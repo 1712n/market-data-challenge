@@ -1,5 +1,14 @@
 .PHONY: help install analyze audit calibrate dashboard all clean test pytest
 
+# ----------------------------------------------------------------------------
+# Path resolution — works from BOTH the source-of-truth checkout (with
+# data/ subfolder) and the upstream fork checkout (CSVs at fork root, ../).
+# Override at the command line if neither location matches your layout:
+#     make analyze TRADES=path/to/trades.csv ORDERBOOKS=path/to/orderbooks.csv
+# ----------------------------------------------------------------------------
+TRADES     ?= $(shell test -f data/eth-btc-trades.csv     && echo data/eth-btc-trades.csv     || echo ../eth-btc-trades.csv)
+ORDERBOOKS ?= $(shell test -f data/eth-btc-orderbooks.csv && echo data/eth-btc-orderbooks.csv || echo ../eth-btc-orderbooks.csv)
+
 help:
 	@echo "ETH/BTC Suspicious Pattern Analysis — make targets:"
 	@echo ""
@@ -12,22 +21,30 @@ help:
 	@echo "  make all         install + pytest + analyze + audit + dashboard"
 	@echo "  make test        verify reproducibility (rerun, diff findings.json)"
 	@echo "  make clean       remove generated outputs"
+	@echo ""
+	@echo "Resolved data paths (override on the cmd line if different):"
+	@echo "  TRADES     = $(TRADES)"
+	@echo "  ORDERBOOKS = $(ORDERBOOKS)"
 
 install:
 	pip install -r requirements.txt
 
 analyze:
 	python analyze.py \
-	    --trades data/eth-btc-trades.csv \
-	    --orderbooks data/eth-btc-orderbooks.csv \
+	    --trades $(TRADES) \
+	    --orderbooks $(ORDERBOOKS) \
 	    --out figures \
 	    --findings findings.json
 
 audit:
-	python audit.py
+	python audit.py \
+	    --trades $(TRADES) \
+	    --orderbooks $(ORDERBOOKS)
 
 calibrate:
-	python calibration.py
+	python calibration.py \
+	    --challenge-trades $(TRADES) \
+	    --challenge-orderbooks $(ORDERBOOKS)
 
 pytest:
 	python -m pytest tests/ -v
@@ -43,8 +60,8 @@ all: install pytest analyze audit dashboard
 
 test:
 	@cp findings.json findings.json.bak
-	@python analyze.py --trades data/eth-btc-trades.csv \
-	                   --orderbooks data/eth-btc-orderbooks.csv \
+	@python analyze.py --trades $(TRADES) \
+	                   --orderbooks $(ORDERBOOKS) \
 	                   --out figures \
 	                   --findings findings.json > /dev/null
 	@diff -q findings.json findings.json.bak \

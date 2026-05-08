@@ -25,10 +25,23 @@ def _hr(buf, title):
     buf.write("\n" + "=" * 70 + "\n" + title + "\n" + "=" * 70 + "\n")
 
 
+
+def _smart_default(name: str) -> Path:
+    """Resolve dataset path: prefer data/<name>, fall back to ../<name>.
+
+    Works both inside the source-of-truth checkout (CSVs in data/) and inside
+    a fork of the upstream challenge repo (CSVs at fork root, one level up).
+    """
+    here = Path("data") / name
+    if here.exists():
+        return here
+    return Path("..") / name
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--trades", default=Path("data/eth-btc-trades.csv"), type=Path)
-    p.add_argument("--orderbooks", default=Path("data/eth-btc-orderbooks.csv"), type=Path)
+    p.add_argument("--trades", default=_smart_default("eth-btc-trades.csv"), type=Path)
+    p.add_argument("--orderbooks", default=_smart_default("eth-btc-orderbooks.csv"), type=Path)
     p.add_argument("--out", default=Path("audit.txt"), type=Path)
     args = p.parse_args()
 
@@ -132,12 +145,12 @@ def main():
 
     _hr(buf, "AUDIT 9 — time-of-day: hours with zero sells")
     df["hour"] = df["timestamp"].dt.hour
-    by_hour = df.groupby("hour").apply(
+    by_hour = df.groupby("hour")[["side"]].apply(
         lambda g: pd.Series({
             "n": len(g),
             "buy_share_pct": float((g["side"] == "buy").mean() * 100),
             "n_sells": int((g["side"] == "sell").sum()),
-        }), include_groups=False,
+        })
     )
     zero_sell_hours = by_hour[by_hour["n_sells"] == 0].index.tolist()
     buf.write(f"hours (UTC) with zero sells: {zero_sell_hours}  (n={len(zero_sell_hours)} of 24)\n")

@@ -81,9 +81,9 @@ sells are 14.8% of all trades but 51.2% of outside-spread prints (over-represent
 AUDIT 4 — D3 sensitivity: relaxed thresholds
 ======================================================================
   vol_z>2.0, |move|>0.5%, rev>50.0%: 0 candidates
-  vol_z>1.5, |move|>0.3%, rev>30.0%: 2 candidates
-     2025-09-01 04:00:00+00:00  dump  move=-0.92%  rev=116%  vol_z buy=+1.25 sell=+1.50
-     2025-09-03 07:00:00+00:00  dump  move=-0.87%  rev=35%  vol_z buy=-0.10 sell=+1.50
+  vol_z>1.5, |move|>0.3%, rev>30.0%: 4 candidates
+     2025-09-03 17:00:00+00:00  dump  move=-0.45%  rev=117%  vol_z buy=-0.38 sell=+1.50
+     2025-09-01 13:00:00+00:00  dump  move=-0.58%  rev=51%  vol_z buy=-0.79 sell=+1.50
   vol_z>1.0, |move|>0.1%, rev>20.0%: 18 candidates
      2025-09-01 04:00:00+00:00  dump  move=-0.92%  rev=116%  vol_z buy=+1.25 sell=+1.50
      2025-09-01 16:00:00+00:00  dump  move=-1.13%  rev=74%  vol_z buy=+1.36 sell=+1.49

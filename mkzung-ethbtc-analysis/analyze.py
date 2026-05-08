@@ -11,6 +11,9 @@ Usage
         --trades data/eth-btc-trades.csv \
         --orderbooks data/eth-btc-orderbooks.csv \
         --out figures
+
+When run inside a fork of the upstream challenge repo, the CSVs live at
+the fork root (one level up) — pass --trades ../eth-btc-trades.csv etc.
 """
 from __future__ import annotations
 
@@ -55,12 +58,28 @@ def _to_jsonable(o):
     raise TypeError(f"Unserializable type: {type(o)}")
 
 
+
+def _smart_default(name: str) -> Path:
+    """Resolve dataset path: prefer data/<name>, fall back to ../<name>.
+
+    Lets `python analyze.py` work both inside the source-of-truth checkout
+    (CSVs in data/) and inside a fork of the upstream challenge repo
+    (CSVs at fork root, one level up).
+    """
+    here = Path("data") / name
+    if here.exists():
+        return here
+    return Path("..") / name
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--trades", required=True, type=Path,
-                   help="Path to trades CSV (timestamp, price, size, side)")
-    p.add_argument("--orderbooks", required=True, type=Path,
-                   help="Path to orderbooks CSV (timestamp, asks, bids)")
+    p.add_argument("--trades", type=Path,
+                   default=_smart_default("eth-btc-trades.csv"),
+                   help="Path to trades CSV (default: data/.. or ../..)")
+    p.add_argument("--orderbooks", type=Path,
+                   default=_smart_default("eth-btc-orderbooks.csv"),
+                   help="Path to orderbooks CSV (default: data/.. or ../..)")
     p.add_argument("--out", default=Path("figures"), type=Path,
                    help="Output directory for PNG figures (default: figures/)")
     p.add_argument("--findings", default=Path("findings.json"), type=Path,

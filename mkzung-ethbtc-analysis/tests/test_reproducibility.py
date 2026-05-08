@@ -9,10 +9,20 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parent.parent
-DATA = REPO / "data"
+
+def _find_csv(name: str) -> Path:
+    """Locate a challenge CSV in data/ (source-of-truth) or repo parent (fork)."""
+    for candidate in (REPO / "data" / name, REPO.parent / name):
+        if candidate.exists():
+            return candidate
+    return REPO / "data" / name  # default for skipif
+
+TRADES_CSV     = _find_csv("eth-btc-trades.csv")
+ORDERBOOKS_CSV = _find_csv("eth-btc-orderbooks.csv")
+DATA = TRADES_CSV.parent  # back-compat alias for legacy test code
 
 
-@pytest.mark.skipif(not (DATA / "eth-btc-trades.csv").exists(),
+@pytest.mark.skipif(not TRADES_CSV.exists(),
                     reason="challenge data not present")
 def test_analyze_produces_consistent_findings(tmp_path):
     """Run analyze.py twice — findings.json must be byte-identical."""
@@ -22,8 +32,8 @@ def test_analyze_produces_consistent_findings(tmp_path):
 
     cmd = [
         sys.executable, str(REPO / "analyze.py"),
-        "--trades",      str(DATA / "eth-btc-trades.csv"),
-        "--orderbooks",  str(DATA / "eth-btc-orderbooks.csv"),
+        "--trades",      str(TRADES_CSV),
+        "--orderbooks",  str(ORDERBOOKS_CSV),
         "--out",         str(figs),
     ]
     subprocess.run(cmd + ["--findings", str(f1)], check=True, cwd=str(REPO),
@@ -35,7 +45,7 @@ def test_analyze_produces_consistent_findings(tmp_path):
         "findings.json must be byte-identical on rerun (seeded RNGs)"
 
 
-@pytest.mark.skipif(not (DATA / "eth-btc-trades.csv").exists(),
+@pytest.mark.skipif(not TRADES_CSV.exists(),
                     reason="challenge data not present")
 def test_analyze_findings_have_expected_top_level_keys(tmp_path):
     """analyze.py must populate dataset / d1..d5 keys."""
@@ -43,8 +53,8 @@ def test_analyze_findings_have_expected_top_level_keys(tmp_path):
     figs = tmp_path / "figures"
     subprocess.run([
         sys.executable, str(REPO / "analyze.py"),
-        "--trades",      str(DATA / "eth-btc-trades.csv"),
-        "--orderbooks",  str(DATA / "eth-btc-orderbooks.csv"),
+        "--trades",      str(TRADES_CSV),
+        "--orderbooks",  str(ORDERBOOKS_CSV),
         "--out",         str(figs),
         "--findings",    str(f),
     ], check=True, cwd=str(REPO), capture_output=True)

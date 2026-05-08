@@ -96,4 +96,4 @@ Patterns tested and **rejected** as non-findings (the framework doesn't cherry-p
 
 **Maksim Gorbuk** · [gorbuk.maxim@gmail.com](mailto:gorbuk.maxim@gmail.com) · [github.com/mkzung](https://github.com/mkzung)
 
-CS research at the Stanford Visual Computing Instructional Lab. Incoming MSc, INTENT — Bocconi University, Milan.
+Researcher at the Stanford GSB Venture Capital Initiative under Prof. Ilya Strebulaev. Incoming MSc, INTENT — Bocconi University, Milan.

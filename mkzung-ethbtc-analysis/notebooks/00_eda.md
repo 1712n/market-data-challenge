@@ -1,7 +1,5 @@
 # EDA — eth-btc-trades.csv + eth-btc-orderbooks.csv
 
-Run: `python notebooks/run_eda.py` (regenerates this file).
-
 ## Schema
 
 **trades** (845 rows): `timestamp, price, size, side`. ISO8601 timestamps with UTC tz.
@@ -14,7 +12,7 @@ Trades: **2025-09-01 00:02:57 UTC → 2025-09-03 23:51:34 UTC** (71.81 hours).
 Orderbooks: 2025-09-01 00:13 → 2025-09-03 20:50 UTC (slightly shorter window).
 
 Implication for detectors: **24h rolling baselines are too long** for a 72h sample.
-Switching D1 to 4h rolling window.
+Switching D1 to an 8h rolling window.
 
 ## Side composition — major anomaly
 
